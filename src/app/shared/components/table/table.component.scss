@@ -1,0 +1,135 @@
+
+.p-component {
+  font-family: var(--font-family);
+}
+
+:host ::ng-deep .p-datatable-tbody > tr > td {
+  height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+// Customização do InputSwitch
+:host ::ng-deep .p-inputswitch {
+  width: 32px !important;
+  height: 20px !important;
+
+  // Estado inativo (vermelho) - padrão
+  .p-inputswitch-slider {
+    background-color: #F83B3F !important; // Vermelho para inativo
+    border-color: #F83B3F !important;
+    transition: all 0.3s ease;
+    width: 32px !important;
+    height: 20px !important;
+    border-radius: 10px !important; // Metade da altura para ficar redondo
+  }
+
+  // Estado ativo (verde) - somente quando checked
+  &.p-inputswitch-checked .p-inputswitch-slider {
+    background-color: #00D68F !important; // Verde para ativo
+    border-color: #00D68F !important;
+  }
+
+  // Hover states
+  &:not(.p-disabled):hover .p-inputswitch-slider {
+    background-color: #c82333 !important; // Vermelho mais escuro no hover
+    border-color: #c82333 !important;
+  }
+
+  &.p-inputswitch-checked:not(.p-disabled):hover .p-inputswitch-slider {
+    background-color: #218838 !important; // Verde mais escuro no hover
+    border-color: #218838 !important;
+  }
+
+  // Focus states
+  &.p-focus .p-inputswitch-slider {
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important; // Sombra vermelha
+  }
+
+  &.p-inputswitch-checked.p-focus .p-inputswitch-slider {
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25) !important; // Sombra verde
+  }
+
+  // Botão deslizante (thumb)
+  .p-inputswitch-slider:before {
+    background-color: #fff !important;
+    transition: all 0.3s ease;
+    width: 16px !important; 
+    height: 16px !important;
+    border-radius: 50% !important;
+    top: 1px !important; 
+    left: 1px !important;
+    margin-top: 1px !important; 
+  }
+
+  // Posição do thumb quando ativo
+  &.p-inputswitch-checked .p-inputswitch-slider:before {
+    transform: translateX(12px) !important; // 32px - 16px - 4px de margin
+  }
+}
+
+// Customização dos botões de ação
+:host ::ng-deep .custom-action-button {
+  // Remove borda de foco
+  &:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  // Remove borda no estado ativo
+  &:active {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  // Remove outline padrão
+  &:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  // Cores personalizadas dos ícones baseadas no severity
+  &.p-button-primary i {
+    color: #3b82f6 !important; // Azul
+  }
+
+  &.p-button-secondary i {
+    color: #6b7280 !important; // Cinza
+  }
+
+  &.p-button-success i {
+    color: #10b981 !important; // Verde
+  }
+
+  &.p-button-info i {
+    color: #06b6d4 !important; // Ciano
+  }
+
+  &.p-button-warning i {
+    color: #f59e0b !important; // Amarelo
+  }
+
+  &.p-button-danger i {
+    color: #ef4444 !important; // Vermelho
+  }
+
+  &.p-button-help i {
+    color: #8b5cf6 !important; // Roxo
+  }
+
+  &.p-button-contrast i {
+    color: #000000 !important; // Preto
+  }
+
+  // Hover effects mantendo as cores
+  &:hover i {
+    opacity: 0.8;
+  }
+
+  // Estado disabled
+  &:disabled i {
+    color: #d1d5db !important; // Cinza claro
+    opacity: 0.5;
+  }
+}
+

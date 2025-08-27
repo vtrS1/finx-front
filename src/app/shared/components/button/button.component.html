@@ -1,0 +1,15 @@
+<button
+  [type]="type"
+  [disabled]="disabled"
+  [ngClass]="buttonClasses"
+>
+  <ng-container *ngIf="icon && iconPosition === 'left'">
+    <mat-icon [ngClass]="iconClasses">{{ icon }}</mat-icon>
+  </ng-container>
+
+  <span *ngIf="text">{{ text }}</span>
+
+  <ng-container *ngIf="icon && iconPosition === 'right'">
+    <mat-icon [ngClass]="iconClasses">{{ icon }}</mat-icon>
+  </ng-container>
+</button>

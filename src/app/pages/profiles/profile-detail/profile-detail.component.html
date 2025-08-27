@@ -1,0 +1,150 @@
+<app-sidebar>
+  <app-topbar></app-topbar>
+  <form [formGroup]="formGroup">
+    <div class="p-16">
+      <div class="h-[52px]">
+        <button
+          type="button"
+          (click)="goBack()"
+          class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+        >
+          <i class="pi pi-arrow-left text-secondary-500 text-[16px]"></i>
+          <span
+            class="underline font-montserrat font-bold text-secondary-500 text-[17px]"
+            >Voltar</span
+          >
+        </button>
+      </div>
+      <div class="h-[92px] mt-8">
+        <div class="h-[44px] flex justify-between">
+          <span class="font-bold text-[24px]">Perfis de Acesso</span>
+          <app-p-buttton
+            [label]="isSaving ? 'Salvando...' : 'Salvar'"
+            icon="pi pi-save"
+            size="medium"
+            styleClass="bg-secondary-600 text-white"
+            [disabled]="isSaving"
+            (click)="saveProfile()"
+          ></app-p-buttton>
+        </div>
+        <span class="text-[14px] pt-2 text-neutral-500 font-medium"
+          >Crie perfis para definir o que cada usuário pode visualizar ou editar
+          no sistema.</span
+        >
+      </div>
+
+      <div class="mt-8 h-[834px]">
+        <!-- Titulo -->
+        <div class="h-[22px]">
+          <span class="text-[18px] font-montserrat font-bold text-neutral-950"
+            >Configuração do perfil de acesso
+          </span>
+        </div>
+        <!-- Status  -->
+        <div
+          class="h-[44px] mt-4 flex items-center justify-between border border-neutral-500 trace rounded-[888px]"
+        >
+          <div class="flex items-center ml-4">
+            <img src="assets/info-circle.png" />
+            <span
+              class="text-[14px] font-montserrat font-medium text-neutral-500 ml-[10px]"
+              >Perfil Ativo
+            </span>
+          </div>
+          <div class="flex items-center mr-4">
+            <span
+              class="text-[14px] font-montserrat font-medium text-neutral-950 mr-[10px]"
+              >{{ formGroup.get("status")?.value ? "Ativo" : "Inativo" }}
+            </span>
+            <p-inputSwitch
+              formControlName="status"
+              (onChange)="onStatusChange()"
+            ></p-inputSwitch>
+          </div>
+        </div>
+        <!-- Inormações do perfil de acesso -->
+        <div class="h-[124px] mt-8">
+          <div
+            class="h-[36px] font-montserrat font-bold text-[16px] text-neutral-950"
+          >
+            <span>Informações do perfil</span>
+          </div>
+          <div class="h-[88px] flex items-center">
+            <div class="w-[100%]">
+              <app-input-text
+                label="Nome do perfil"
+                formControlName="name"
+                [maxlength]="30"
+              ></app-input-text>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regras de acesso -->
+        <div class="mt-8">
+          <div class="flex items-end gap-4">
+            <div class="flex-1">
+              <label
+                class="block text-[14px] font-montserrat font-medium text-neutral-950 mb-2"
+              >
+                Regras do perfil
+              </label>
+              <p-multiSelect
+                [options]="availableRoles"
+                formControlName="selectedPermissions"
+                optionLabel="name"
+                placeholder="Selecione as regras"
+                styleClass="w-full"
+                [style]="{ width: '100%', height: '44px' }"
+                class="custom-multiselect"
+                defaultLabel="Nenhuma regra selecionada"
+                selectedItemsLabel="{0} regras selecionadas"
+                [maxSelectedLabels]="3"
+                [showToggleAll]="true"
+                [filter]="true"
+                filterPlaceholder="Buscar regras..."
+                [resetFilterOnHide]="true"
+                emptyFilterMessage="Nenhuma regra encontrada"
+                emptyMessage="Nenhuma regra disponível"
+              />
+            </div>
+            <div class="flex items-center">
+              <app-p-buttton
+                label="Adicionar"
+                icon="pi pi-plus"
+                size="medium"
+                styleClass="bg-secondary-600 text-white"
+                (click)="addPermissions()"
+              ></app-p-buttton>
+            </div>
+          </div>
+        </div>
+        <!-- Tabela -->
+        <div class="mt-8 h-[452px]">
+          <div class="h-[20px]">
+            <span
+              class="font-bold font-montserrat text-[16px] text-neutral-950"
+            >
+              {{
+                "Roles selecionadas (" +
+                  addedPermissions.length +
+                  "/" +
+                  RolesSize +
+                  ")"
+              }}</span
+            >
+          </div>
+          <div class="mt-4">
+            <app-table
+              [data]="selectedPermissionsData"
+              [columns]="selectedPermissionsColumns"
+              [loading]="false"
+              [showHeader]="false"
+              scrollHeight="380px"
+            ></app-table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</app-sidebar>

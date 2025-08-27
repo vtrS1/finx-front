@@ -1,0 +1,379 @@
+<form
+  [formGroup]="userForm"
+  (ngSubmit)="$event.preventDefault()"
+  (keydown.enter)="$event.preventDefault()"
+>
+  <div
+    *ngIf="visible"
+    class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50 font-montserrat"
+  >
+    <div
+      class="w-[600px] bg-white rounded-lg overflow-hidden flex flex-col max-h-[90vh]"
+      (click)="$event.stopPropagation()"
+    >
+      <div
+        class="w-full h-[77px] flex items-center gap-2 px-[32px] pt-[32px] pb-[16px] border-b-[0.5px] trace border-gray-300 flex-shrink-0"
+      >
+        <h2 class="text-[22px] font-bold text-neutral-900 flex-grow">
+          Novo usuário
+        </h2>
+        <button
+          (click)="fecharModal()"
+          class="text-secondary-600 border-1"
+          aria-label="Close"
+        >
+          <i class="pi pi-times text-xl"></i>
+        </button>
+      </div>
+
+      <div
+        *ngIf="currentStep === 1"
+        class="h-[36px] items-end pt-[16px] pl-[32px] flex-shrink-0"
+      >
+        <span class="font-montserrat font-medium text-neutral-500"
+          >Preencha os dados abaixo para começar</span
+        >
+      </div>
+
+      <div
+        *ngIf="currentStep === 3"
+        class="h-[36px] items-end pt-[16px] pl-[32px] flex-shrink-0"
+      >
+        <span class="font-montserrat font-medium text-neutral-500 text-[16px]"
+          >Defina uma senha segura para o novo usuário.</span
+        >
+      </div>
+
+      <div class="border-b trace">
+        <div *ngIf="currentStep === 1" class="px-[32px] pt-4 pb-6">
+          <h3 class="text-lg font-semibold mb-4">Dados do usuário</h3>
+
+          <div class="">
+            <div>
+              <app-input-text
+                label="Nome completo* (Campo obrigatório)"
+                placeholder="Fulano de Tal"
+                formControlName="name"
+                [maxlength]="255"
+              ></app-input-text>
+            </div>
+
+            <div>
+              <app-input-text
+                label="E-mail* (Campo obrigatório)"
+                placeholder="fulano@empresa.com.br"
+                formControlName="email"
+                [maxlength]="255"
+                type="email"
+              ></app-input-text>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="currentStep === 2" class="px-[32px] pt-4 pb-6">
+          <h3 class="text-lg font-semibold mb-4">Permissões e associações</h3>
+
+          <div>
+            <div>
+              <app-multiselect
+                label="Perfil de acesso* (Campo obrigatório)"
+                placeholder="Escolha o nível de acesso*"
+                [options]="profiles"
+                formControlName="selectedProfiles"
+                optionLabel="name"
+                optionValue="id"
+                defaultLabel="Nenhum perfil selecionado"
+                selectedItemsLabel="{0} perfis selecionados"
+                [maxSelectedLabels]="3"
+                [showToggleAll]="true"
+                [filter]="true"
+                [resetFilterOnHide]="true"
+                hint="Selecione pelo menos um perfil"
+              ></app-multiselect>
+            </div>
+
+            <div class="pt-4">
+              <app-multiselect
+                label="Empresas do usuário"
+                placeholder="Escolha as empresas vinculadas"
+                [options]="companies"
+                formControlName="selectedCompanies"
+                optionLabel="companyName"
+                optionValue="id"
+                defaultLabel="Nenhuma empresa selecionada"
+                selectedItemsLabel="{0} empresas selecionadas"
+                [maxSelectedLabels]="2"
+                [showToggleAll]="true"
+                [filter]="true"
+                [resetFilterOnHide]="true"
+              ></app-multiselect>
+            </div>
+            <div
+              class="flex items-center mt-4 p-3 bg-primary-50 rounded border border-primary-500 trace"
+            >
+              <i class="pi pi-info-circle text-blue-600 mr-2"></i>
+              <span
+                class="text-gray-700 font-montserrat font-medium text-[14px]"
+              >
+                Se nenhuma empresa for selecionada, o usuário terá acesso a
+                todas por padrão.
+              </span>
+            </div>
+            <div class="h-[60px] w-full flex items-start mt-4">
+              <div
+                class="w-full h-[44px] rounded-3xl border border-neutral-500 items-center trace px-4 py-3"
+              >
+                <div class="flex justify-between items-center w-full">
+                  <span class="font-montserrat text-[14px] text-neutral-500"
+                    >Deseja que o sistema gere uma senha automaticamente?</span
+                  >
+                  <div class="flex items-center">
+                    <span
+                      class="text-neutral-500 font-montserrat text-[14px] mr-2 font-medium"
+                    >
+                      {{
+                        userForm.get("autoGeneratePassword")?.value
+                          ? "Sim"
+                          : "Não"
+                      }}
+                    </span>
+                    <p-inputSwitch
+                      formControlName="autoGeneratePassword"
+                    ></p-inputSwitch>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="currentStep === 3" class="px-[32px] pt-4 pb-6">
+          <div class="space-y-4">
+            <div class="form-field">
+              <label
+                for="password"
+                class="field-label font-montserrat text-sm font-medium text-gray-700 mb-2 block"
+              >
+                Senha*
+                <span class="text-gray-500 font-normal"
+                  >(Campo obrigatório)</span
+                >
+              </label>
+              <p-password
+                id="password"
+                formControlName="password"
+                placeholder="••••••••••••"
+                [toggleMask]="true"
+                [feedback]="false"
+                styleClass="w-full"
+                inputStyleClass="w-full h-11 px-4 border border-gray-300 rounded-lg"
+              ></p-password>
+              <p class="text-xs text-gray-500 mt-1 font-montserrat">
+                Crie uma senha segura e diferente da anterior.
+              </p>
+            </div>
+
+            <div class="form-field">
+              <label
+                for="confirmPassword"
+                class="field-label font-montserrat text-sm font-medium text-gray-700 mb-2 block"
+              >
+                Confirmar senha*
+                <span class="text-gray-500 font-normal"
+                  >(Campo obrigatório)</span
+                >
+              </label>
+              <p-password
+                id="confirmPassword"
+                formControlName="confirmPassword"
+                placeholder="••••••••••••"
+                [toggleMask]="true"
+                [feedback]="false"
+                styleClass="w-full"
+                inputStyleClass="w-full h-11 px-4 border border-gray-300 rounded-lg"
+              ></p-password>
+            </div>
+
+            <div class="password-validation pt-2">
+              <p
+                class="text-red-500 text-xs font-montserrat mb-3"
+                *ngIf="
+                  !passwordsMatch && userForm.get('confirmPassword')?.touched
+                "
+              >
+                As senhas digitadas não são iguais
+              </p>
+
+              <div class="password-strength">
+                <p
+                  class="text-xs font-montserrat text-gray-700 mb-2"
+                  *ngIf="userForm.get('password')?.value"
+                >
+                  Senha {{ passwordStrength }}. Deve conter:
+                </p>
+                <p
+                  class="text-xs font-montserrat text-gray-700 mb-2"
+                  *ngIf="!userForm.get('password')?.value"
+                >
+                  Deve conter:
+                </p>
+
+                <div
+                  class="w-full h-1 bg-gray-200 rounded-sm mb-3 overflow-hidden"
+                >
+                  <div
+                    class="h-full transition-all duration-300 rounded-sm"
+                    [ngClass]="
+                      userForm.get('password')?.value
+                        ? {
+                            'w-1/4 bg-red-500': passwordStrength === 'fraca',
+                            'w-2/4 bg-yellow-500': passwordStrength === 'média',
+                            'w-3/4 bg-green-500': passwordStrength === 'forte',
+                            'w-full bg-green-600':
+                              passwordStrength === 'muito-forte'
+                          }
+                        : ''
+                    "
+                  ></div>
+                </div>
+
+                <div class="space-y-1">
+                  <div
+                    class="flex items-center text-xs font-montserrat"
+                    [ngClass]="{
+                      'text-green-600': hasUpperLower,
+                      'text-gray-500': !hasUpperLower
+                    }"
+                  >
+                    <span class="mr-2 text-xs">{{
+                      hasUpperLower ? "✓" : "○"
+                    }}</span>
+                    Letras maiúsculas e minúsculas
+                  </div>
+                  <div
+                    class="flex items-center text-xs font-montserrat"
+                    [ngClass]="{
+                      'text-green-600': hasNumbers,
+                      'text-gray-500': !hasNumbers
+                    }"
+                  >
+                    <span class="mr-2 text-xs">{{
+                      hasNumbers ? "✓" : "○"
+                    }}</span>
+                    Números
+                  </div>
+                  <div
+                    class="flex items-center text-xs font-montserrat"
+                    [ngClass]="{
+                      'text-green-600': hasSymbols,
+                      'text-gray-500': !hasSymbols
+                    }"
+                  >
+                    <span class="mr-2 text-xs">{{
+                      hasSymbols ? "✓" : "○"
+                    }}</span>
+                    Símbolos (ex: &#64;, #, %, !)
+                  </div>
+                  <div
+                    class="flex items-center text-xs font-montserrat"
+                    [ngClass]="{
+                      'text-green-600': hasMinLength,
+                      'text-gray-500': !hasMinLength
+                    }"
+                  >
+                    <span class="mr-2 text-xs">{{
+                      hasMinLength ? "✓" : "○"
+                    }}</span>
+                    Pelo menos 8 caracteres
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="w-full h-[96px] border-t flex items-center justify-between px-8 bg-white flex-shrink-0"
+      >
+        <div *ngIf="currentStep === 1" class="flex w-full">
+          <div class="w-1/2 mr-2">
+            <app-p-buttton
+              (click)="fecharModal()"
+              label="Sair"
+              size="medium"
+              variant="outlined"
+              styleClass="bg-white text-secondary-600 hover:bg-primary-50 w-full"
+            ></app-p-buttton>
+          </div>
+
+          <div class="w-1/2">
+            <app-p-buttton
+              [disabled]="!isStep1Valid"
+              size="medium"
+              variant="text"
+              styleClass="bg-blue-600 text-white w-full"
+              (click)="nextStep()"
+              label="Próximo"
+            ></app-p-buttton>
+          </div>
+        </div>
+
+        <div *ngIf="currentStep === 2" class="flex w-full">
+          <div class="w-1/2 mr-2">
+            <app-p-buttton
+              (click)="previousStep()"
+              label="Voltar"
+              size="medium"
+              variant="outlined"
+              styleClass="bg-white text-secondary-600 hover:bg-primary-50 w-full"
+            ></app-p-buttton>
+          </div>
+
+          <div class="w-1/2">
+            <app-p-buttton
+              [disabled]="!isStep2Valid"
+              size="medium"
+              variant="text"
+              styleClass="bg-blue-600 text-white w-full"
+              (click)="nextStep()"
+              [label]="
+                userForm.get('autoGeneratePassword')?.value
+                  ? 'Salvar'
+                  : 'Próximo'
+              "
+            ></app-p-buttton>
+          </div>
+        </div>
+
+        <div *ngIf="currentStep === 3" class="flex w-full">
+          <div class="w-1/2 mr-2">
+            <app-p-buttton
+              (click)="previousStep()"
+              label="Voltar"
+              size="medium"
+              variant="outlined"
+              styleClass="bg-white text-secondary-600 hover:bg-primary-50 w-full"
+            ></app-p-buttton>
+          </div>
+
+          <div class="w-1/2">
+            <app-p-buttton
+              [disabled]="!isStep3Valid"
+              size="medium"
+              variant="text"
+              styleClass="bg-blue-600 text-white w-full"
+              (click)="salvar()"
+              label="Salvar"
+            ></app-p-buttton>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<app-modal-password
+  [(visible)]="showPasswordModal"
+  (passwordCreated)="onPasswordCreated($event)"
+></app-modal-password>

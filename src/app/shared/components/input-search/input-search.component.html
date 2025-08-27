@@ -1,0 +1,16 @@
+<div class="relative flex items-center w-full">
+  <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+    <i class="pi pi-search"></i>
+  </div>
+  <input
+    #searchInput
+    type="text"
+    [value]="searchQuery"
+    (input)="onInputChange(searchInput.value)"
+    (blur)="onBlur()"
+    (keydown.enter)="onEnterKey($event)"
+    [disabled]="isDisabled"
+    class="w-full pl-10 pr-4 py-2 h-[44px] trace border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-neutral-500 text-gray-700 placeholder-gray-400"
+    [placeholder]="placeholder"
+  />
+</div>

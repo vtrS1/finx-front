@@ -1,0 +1,109 @@
+<div class="flex flex-col" *ngIf="style === 'customizable'">
+  <div [ngClass]="[statusInputClasses]">
+    <div class="flex flex-row justify-between items-center gap-20">
+      <div class="flex gap-4 justify-center items-center">
+        <!-- Ícones de status -->
+        <span
+          *ngIf="status == 'error'"
+          class="material-symbols text-[#F83B3F] bg-[#FFE1E2] justify-center items-center p-5 rounded-lg"
+        >
+          error
+        </span>
+
+        <span
+          *ngIf="status == 'success'"
+          class="material-symbols text-[#00D68F] bg-[#CDFEE5] justify-center items-center p-5 rounded-lg"
+        >
+          check_circle
+        </span>
+
+        <img
+          *ngIf="status === 'default'"
+          [ngClass]="['bg-[#F1F9FE]']"
+          [src]="imgUri"
+          class="justify-center items-center p-4 rounded-lg"
+        />
+
+        <!-- Título e subtítulo -->
+        <div class="flex flex-col gap-2">
+          <span
+            [ngClass]="{
+              'text-[#F83B3F]': status === 'error',
+              'text-[#00D68F]': status === 'success',
+              'text-[#0D66BC]': status === 'default'
+            }"
+            class="text-[16px] font-montserrat font-bold m-0"
+          >
+            {{ titleDocument }}
+          </span>
+          <span class="text-[16px] font-montserrat">
+            {{ documentSubtitle }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Ações: VER + Upload -->
+      <div class="flex items-center gap-4">
+        <!-- Link VER -->
+        <a
+          *ngIf="downloadUrl"
+          [href]="downloadUrl"
+          target="_blank"
+          class="text-[#0D66BC] font-bold text-[14px] underline hover:opacity-80"
+          (click)="$event.stopPropagation()"
+        >
+          Ver
+        </a>
+
+        <!-- Botão upload -->
+        <span
+          class="material-symbols bg-[#0D66BC] text-white p-2 rounded-lg cursor-pointer"
+          (click)="triggerInputClick(fileInput); $event.stopPropagation()"
+        >
+          upload_2
+        </span>
+
+        <!-- Input oculto -->
+        <input
+          #fileInput
+          type="file"
+          class="hidden"
+          [accept]="accept"
+          [multiple]="multiple"
+          [disabled]="isDisabled"
+          (change)="onFileChange($event)"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flex flex-col gap-1 w-full" *ngIf="style === 'standard'">
+  <label class="text-sm text-gray-600">{{ label }}</label>
+
+  <div
+    class="flex items-center justify-center gap-4 flex-row rounded-lg border-2 border-dashed border-[#2196F3] bg-[#E3F2FD] text-center p-4 cursor-pointer transition hover:bg-[#BBDEFB]"
+    (click)="triggerInputClick(fileInput)"
+  >
+    <div>
+      <img src="../../../../assets/iconupload.svg" class="w-12 h-12 mx-auto" />
+    </div>
+    <div class="mt-4">
+      <p class="text-sm">
+        <span class="font-bold text-[#1976D2] underline">Clique aqui</span>
+        para selecionar seus arquivos.
+      </p>
+    </div>
+    <input
+      #fileInput
+      type="file"
+      class="hidden"
+      [accept]="accept"
+      [multiple]="multiple"
+      [disabled]="isDisabled"
+      (change)="onFileChange($event)"
+    />
+  </div>
+
+  <span class="text-xs text-gray-600 mt-1">{{ hint }}</span>
+</div>

@@ -1,0 +1,43 @@
+<div class="w-full">
+  <!-- Label -->
+  <label
+    *ngIf="label"
+    class="block text-[14px] font-montserrat font-medium text-neutral-950 mb-2"
+    [ngClass]="{
+      'text-red-500': hasError,
+      'text-gray-400 opacity-40 cursor-not-allowed': isDisabled
+    }"
+  >
+    {{ label }}
+  </label>
+
+  <!-- MultiSelect -->
+  <p-multiSelect
+    [options]="options"
+    [ngModel]="value"
+    (ngModelChange)="onSelectionChange($event)"
+    (onFocus)="onFocus()"
+    (onBlur)="onBlur()"
+    [optionLabel]="optionLabel"
+    [optionValue]="optionValue"
+    [placeholder]="placeholder"
+    [disabled]="isDisabled"
+    styleClass="w-full trace"
+    [style]="{ width: '100%', height: '44px' }"
+    class="custom-multiselect trace"
+    [defaultLabel]="defaultLabel"
+    [selectedItemsLabel]="selectedItemsLabel"
+    [maxSelectedLabels]="maxSelectedLabels"
+    [showToggleAll]="showToggleAll"
+    [filter]="filter"
+    [resetFilterOnHide]="resetFilterOnHide"
+    [ngClass]="{
+      'border-red-500': hasError
+    }"
+  />
+
+  <!-- Hint/Error Message -->
+  <small *ngIf="hasError && hint" class="text-red-500 text-xs mt-1 block">
+    {{ hint }}
+  </small>
+</div>

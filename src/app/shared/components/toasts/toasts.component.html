@@ -1,0 +1,33 @@
+<div class="toast-container shadow-xl">
+  <div
+    *ngFor="let toast of toastService.toasts()"
+    class="toast"
+    [ngClass]="toast.type"
+  >
+    <div class="icon-wrapper">
+      <div class="icon-circle">
+        <img
+          [src]="getIconPath(toast.type)"
+          class="icon-img"
+          alt="toast icon"
+        />
+      </div>
+    </div>
+
+    <div class="content">
+      <div *ngIf="toast.title" class="font-montserrat font-bold text-[14px]">
+        {{ toast.title }}
+      </div>
+      <div class="font-medium font-montserrat text-xs text-neutral-500">
+        {{ toast.message }}
+      </div>
+    </div>
+
+    <p-button
+      class="close-btn"
+      (click)="toastService.dismiss(toast.id)"
+      aria-label="Fechar"
+      icon="pi pi-times"
+    ></p-button>
+  </div>
+</div>

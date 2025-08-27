@@ -1,0 +1,74 @@
+<form [formGroup]="formGroup">
+  <div class="flex items-center justify-center min-h-screen bg-white">
+    <div class="w-[576px] rounded-lg flex flex-col items-center p-4">
+      <div class="h-[88px] flex items-center justify-center mb-6">
+        <img src="../../../../assets/logoPreco.png" alt="Logo Preço Justo" />
+      </div>
+
+      <div class="h-[85kpx] flex flex-col items-center text-center gap-1">
+        <span class="text-[27px] font-montserrat font-bold text-stone-900">
+          Acesse sua conta
+        </span>
+        <span
+          class="text-[16px] font-montserrat font-medium text-neutral-600 pt-6 px-6"
+        >
+        </span>
+      </div>
+
+      <form class="w-full" [formGroup]="formGroup">
+        <app-input-text
+          formControlName="email"
+          [label]="'E-mail*'"
+          [icon]="'envelope'"
+          [placeholder]="'email@empresa.com.br'"
+        />
+
+        <div class="">
+          <app-input-text
+            formControlName="password"
+            [label]="'Senha*'"
+            [icon]="'lock'"
+            [placeholder]="'Digite sua senha'"
+            [type]="'password'"
+            [hint]="'Minimo de 8 caracteres*'"
+          />
+          <div class="text-right">
+            <a
+              (click)="goToForgotPassword()"
+              class="text-[#0D66BC] text-[14px] font-montserrat font-semibold underline cursor-pointer"
+              >Não lembra sua senha?</a
+            >
+          </div>
+        </div>
+
+        <!-- MANTER-SE CONECTADO -->
+        <div class="flex items-center gap-2 mb-4 w-full">
+          <input
+            type="checkbox"
+            id="keepConnected"
+            formControlName="keepConnected"
+            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+          />
+          <label
+            for="keepConnected"
+            class="text-sm text-neutral-500 font-medium font-montserrat"
+          >
+            Manter-se conectado?
+          </label>
+        </div>
+      </form>
+
+      <app-buttons
+        [buttonSize]="'simpleButton'"
+        (click)="login()"
+        [disabled]="formGroup.invalid"
+        typeButton="full"
+        customClass="w-full lg:min-w-[544px]"
+        [color]="'primary'"
+        [label]="'Entrar'"
+      >
+        Entrar
+      </app-buttons>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,98 @@
+<div
+  class="fixed top-0 left-0 h-full w-80 bg-secondary-950 shadow-lg z-50 flex flex-col"
+>
+  <!-- Cabeçalho -->
+  <div class="flex items-center justify-between px-6 pt-4 shrink-0">
+    <span class="ml-4 items-center justify-center gap-2">
+      <img src="assets/logoprecojustoside.svg" alt="Logo Preço Justo" />
+    </span>
+  </div>
+
+  <!-- Conteúdo do Menu -->
+  <div class="overflow-y-auto flex-1">
+    <ul class="list-none p-4 m-0">
+      <ng-container *ngFor="let item of menuItems">
+        <ng-container
+          *ngTemplateOutlet="renderItem; context: { $implicit: item, level: 0 }"
+        ></ng-container>
+      </ng-container>
+    </ul>
+  </div>
+</div>
+
+<div class="ml-80 h-screen bg-gray-50 overflow-y-auto">
+  <ng-content></ng-content>
+</div>
+
+<!-- Template Recursivo -->
+<ng-template #renderItem let-item let-level="level">
+  <li>
+    <!-- LINK (sem children) -->
+    <ng-container *canAccess="item.authority || 'PUBLIC'">
+      <a
+        *ngIf="item.route && !item.children"
+        [routerLink]="item.route"
+        routerLinkActive="bg-secondary-500 text-secondary-50"
+        [routerLinkActiveOptions]="{ exact: true }"
+        pRipple
+        class="p-4 flex items-center gap-2 rounded-xl cursor-pointer transition-all duration-200 hover:bg-secondary-500 hover:text-secondary-50 text-neutral-50"
+        (click)="selectItem(item)"
+      >
+        <!-- Icon or SVG -->
+        <div class="mr-2 flex items-center justify-center w-5 h-5">
+          <i *ngIf="item.icon && !item.svgIcon" [class]="item.icon"></i>
+          <img
+            *ngIf="item.svgIcon"
+            [src]="item.svgIcon"
+            class="w-5 h-5"
+            [alt]="item.label"
+          />
+        </div>
+        <span class="font-montserrat font-medium">{{ item.label }}</span>
+      </a>
+    </ng-container>
+
+    <!-- DROPDOWN (com children) -->
+    <ng-container *canAccess="item.authority || 'PUBLIC'">
+      <div
+        *ngIf="item.children"
+        pRipple
+        class="p-4 flex items-center justify-between rounded-xl cursor-pointer transition-all duration-200 hover:bg-secondary-500 hover:text-secondary-50 text-neutral-50"
+        (click)="toggleItem(item)"
+      >
+        <div class="flex items-center gap-2">
+          <!-- Icon or SVG -->
+          <div class="flex items-center justify-center w-5 h-5">
+            <i *ngIf="item.icon && !item.svgIcon" [class]="item.icon"></i>
+            <img
+              *ngIf="item.svgIcon"
+              [src]="item.svgIcon"
+              class="w-5 h-5"
+              [alt]="item.label"
+            />
+          </div>
+          <span class="font-montserrat font-medium">{{ item.label }}</span>
+        </div>
+        <i
+          class="pi transition-transform duration-200"
+          [ngClass]="isExpanded(item) ? 'pi-chevron-up' : 'pi-chevron-down'"
+        ></i>
+      </div>
+    </ng-container>
+
+    <!-- SUBMENUS -->
+    <ul
+      *ngIf="item.children && isExpanded(item)"
+      class="list-none py-0 pl-4 pr-0 m-0 overflow-hidden transition-all duration-300 ease-in-out"
+    >
+      <ng-container *ngFor="let child of item.children">
+        <ng-container
+          *ngTemplateOutlet="
+            renderItem;
+            context: { $implicit: child, level: level + 1 }
+          "
+        ></ng-container>
+      </ng-container>
+    </ul>
+  </li>
+</ng-template>

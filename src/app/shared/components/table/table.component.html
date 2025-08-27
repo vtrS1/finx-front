@@ -1,0 +1,156 @@
+<div class="">
+  <div
+    class="w-[100%] h-[511px]rounded-lg border border-neutral-200 trace bg-white overflow-hidden flex flex-col rounded-xl"
+  >
+    <div
+      class="pt-4 px-4 border-b"
+      [ngClass]="{
+        'pb-3': showHeader,
+        'pb-0 hidden': !showHeader
+      }"
+    >
+      <ng-content select="[table-title]"></ng-content>
+    </div>
+
+    <div class="x-2 flex-1 min-h-0">
+      <p-table
+        [value]="data"
+        [scrollable]="true"
+        [scrollHeight]="scrollHeight"
+        [tableStyle]="{ width: '100%' }"
+        [style]="{ 'min-width': tableMinWidth }"
+        [loading]="loading"
+        [rowHover]="true"
+      >
+        <!-- Cabeçalho -->
+        <ng-template pTemplate="header" *ngIf="showHeader">
+          <tr>
+            <th
+              *ngFor="let col of visibleColumns"
+              [style.width]="col.width || 'auto'"
+              [ngStyle]="{
+                'border-bottom': '1px solid #e5e7eb',
+                'font-weight': 'bold',
+                
+              }"
+              [ngClass]="alignClass(col.align)"
+              class="text-sm font-semibold text-slate-700 bg-white border-b"
+            >
+              {{ col.header }}
+            </th>
+          </tr>
+        </ng-template>
+
+        <!-- Corpo -->
+        <ng-template pTemplate="body" let-row let-i="rowIndex">
+          <tr
+            class="cursor-pointer hover:bg-slate-50 transition"
+            (click)="onRow(row)"
+            [ngClass]="{
+              'bg-[#F7F7F7]': i % 2 !== 0,
+              'bg-white': i % 2 === 0,
+              'opacity-50': hasStatusColumn() && !isActive(row)
+            }"
+          >
+            <td
+              *ngFor="let col of visibleColumns"
+              [style.width]="col.width || 'auto'"
+              [ngClass]="alignClass(col.align)"
+              class="h-44px"
+            >
+              <!-- tipos -->
+              <ng-container [ngSwitch]="col.type || 'text'">
+                <!-- STATUS -->
+                <ng-container *ngSwitchCase="'status'">
+                  <!-- Interativo -->
+                  <ng-container *ngIf="col.interactive; else statusReadonly">
+                    <div class="flex items-center gap-2">
+                      <p-inputSwitch
+                        [ngModel]="isActive(row)"
+                        [disabled]="isStatusDisabled(col)"
+                        (onChange)="
+                          handleStatusChange($event.checked, row, col)
+                        "
+                        (click)="$event.stopPropagation()"
+                      ></p-inputSwitch>
+                      <span
+                        class="ml-2 font-medium"
+                        [class.opacity-50]="
+                          (hasStatusColumn() && !isActive(row)) ||
+                          isStatusDisabled(col)
+                        "
+                      >
+                        {{ isActive(row) ? "Ativo" : "Inativo" }}
+                      </span>
+                    </div>
+                  </ng-container>
+
+                  <!-- Somente leitura -->
+                  <ng-template #statusReadonly>
+                    <span class="inline-flex items-center">
+                      <span
+                        class="mr-2 inline-flex items-center justify-center w-6 h-6 rounded-full border border-slate-200"
+                        [class.bg-emerald-50]="isActive(row)"
+                        [class.text-emerald-600]="isActive(row)"
+                        [class.bg-rose-50]="!isActive(row)"
+                        [class.text-rose-600]="!isActive(row)"
+                      >
+                        <i
+                          class="pi"
+                          [ngClass]="isActive(row) ? 'pi-check' : 'pi-times'"
+                        ></i>
+                      </span>
+                      <span
+                        [class.opacity-50]="hasStatusColumn() && !isActive(row)"
+                      >
+                        {{ isActive(row) ? "Ativo" : "Inativo" }}
+                      </span>
+                    </span>
+                  </ng-template>
+                </ng-container>
+
+                <!-- AÇÕES -->
+                <ng-container *ngSwitchCase="'actions'">
+                  <div class="flex items-center justify-end gap-2">
+                    <button
+                      *ngFor="let a of col.actions"
+                      pButton
+                      type="button"
+                      [icon]="a.icon"
+                      [pTooltip]="a.tooltip || ''"
+                      tooltipPosition="top"
+                      [severity]="a.severity || 'secondary'"
+                      class="p-button-text p-button-rounded p-button-sm custom-action-button"
+                      [disabled]="
+                        (hasStatusColumn() && !isActive(row)) ||
+                        isActionDisabled(a)
+                      "
+                      (click)="onActionClick($event, a, row)"
+                    ></button>
+                  </div>
+                </ng-container>
+
+                <!-- TEXTO (default) -->
+                <span *ngSwitchDefault class="text-slate-700">
+                  {{ row[col.field] }}
+                </span>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+
+        <!-- Vazio -->
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td
+              [attr.colspan]="visibleColumns.length"
+              class="text-center py-4 text-slate-500"
+            >
+              Nenhum registro encontrado
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

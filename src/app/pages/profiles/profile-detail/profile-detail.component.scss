@@ -1,0 +1,128 @@
+::ng-deep .custom-multiselect {
+  .p-multiselect {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    min-height: 44px;
+    
+    &:not(.p-disabled):hover {
+      border-color: #9ca3af;
+    }
+    
+    &.p-focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 1px #3b82f6;
+    }
+    
+    .p-multiselect-label {
+      padding: 12px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      color: #374151;
+      
+      &.p-placeholder {
+        color: #9ca3af;
+      }
+    }
+    
+    .p-multiselect-trigger {
+      width: 44px;
+      border-left: 1px solid #d1d5db;
+      
+      .p-multiselect-trigger-icon {
+        color: #6b7280;
+      }
+    }
+  }
+  
+  .p-multiselect-panel {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    
+    .p-multiselect-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      
+      .p-multiselect-filter-container {
+        .p-inputtext {
+          border-radius: 6px;
+          padding: 8px 12px;
+          font-family: 'Montserrat', sans-serif;
+          font-size: 14px;
+          color: #374151;
+          
+          &:focus {
+            border-color: #0c0a09; // neutral-950
+            box-shadow: 0 0 0 1px #0c0a09; // neutral-950
+            outline: none;
+          }
+          
+          &:hover:not(:focus) {
+            border-color: #9ca3af;
+          }
+          
+          &::placeholder {
+            color: #9ca3af;
+            font-family: 'Montserrat', sans-serif;
+          }
+        }
+      }
+      
+      .p-checkbox {
+        .p-checkbox-box {
+          border: 1px solid #d1d5db;
+          border-radius: 4px;
+          
+          &.p-highlight {
+            background: #3b82f6;
+            border-color: #3b82f6;
+          }
+        }
+      }
+    }
+    
+    .p-multiselect-items {
+      .p-multiselect-item {
+        padding: 8px 16px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        color: #374151;
+        
+        &:hover {
+          background: #f3f4f6;
+        }
+        
+        &.p-highlight {
+          background: #eff6ff;
+          color: #1d4ed8;
+        }
+        
+        .p-checkbox {
+          .p-checkbox-box {
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            
+            &.p-highlight {
+              background: #3b82f6;
+              border-color: #3b82f6;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Oculta o header da tabela de permissões selecionadas
+::ng-deep .table-no-header {
+  .p-datatable-thead {
+    display: none;
+  }
+  
+  .p-datatable-tbody {
+    tr:first-child td {
+      border-top: none;
+    }
+  }
+}

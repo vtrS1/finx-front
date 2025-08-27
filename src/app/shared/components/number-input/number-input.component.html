@@ -1,0 +1,37 @@
+<div class="w-full mb-8">
+  <div class="mb-3">
+    <label class="text-sm font-medium text-gray-700">{{ label }}</label>
+  </div>
+
+  <div class="flex gap-3 justify-center mb-2">
+    <div
+      *ngFor="let i of [].constructor(quantity); let idx = index"
+      [ngClass]="boxClass"
+      class="h-12 border border-gray-300 focus-within:border-primary-800 hover:border-primary-800 trace rounded-md flex items-center justify-center bg-gray-50"
+    >
+      <input
+        type="text"
+        maxlength="1"
+        class="w-full h-full text-center outline-none rounded-md text-xl font-mono bg-transparent uppercase"
+        [(ngModel)]="senha[idx]"
+        (input)="onDigitInput(idx, $event)"
+        (keydown)="onKeyDown(idx, $event)"
+        (paste)="onPaste(idx, $event)"
+        name="senha{{ idx }}"
+        id="digit-{{ idx }}"
+        autocomplete="off"
+      />
+    </div>
+  </div>
+
+  <div *ngIf="requestSend" class="text-center">
+    <p-button
+      type="button"
+      class="text-sm text-blue-600 hover:underline"
+      (click)="requestCodeAgain()"
+      [disabled]="requestSend"
+    >
+      {{ requestSend ? "Código reenviado!" : "Reenviar código" }}
+    </p-button>
+  </div>
+</div>

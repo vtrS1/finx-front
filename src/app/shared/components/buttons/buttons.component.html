@@ -1,0 +1,54 @@
+<button
+  type="button"
+  (mousedown)="handlePreClick()"
+  class="my-button"
+  [disabled]="(loading && lastClick === id) || disabled"
+  [ngClass]="[
+    'flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm shadow-none transition-all duration-200',
+    buttonStyles[typeButton][color],
+    roundedStyle,
+    heightSizeClass,
+    (loading && lastClick === id) || disabled
+      ? 'opacity-40 cursor-not-allowed'
+      : '',
+    typeButton === 'segmented' ? 'flex-row-reverse px-0' : '',
+    customClass
+  ]"
+>
+  <!-- Ícone no botão normal -->
+  <span
+    *ngIf="
+      typeIcon && typeButton !== 'segmented' && !(loading && lastClick === id)
+    "
+    class="material-symbols-outlined text-lg leading-none"
+  >
+    {{ typeIcon }}
+  </span>
+
+  <!-- Ícone no botão segmentado -->
+  <span
+    *ngIf="
+      typeButton === 'segmented' && typeIcon && !(loading && lastClick === id)
+    "
+    class="flex items-center justify-center text-[#12557A]"
+  >
+    <span class="material-symbols-outlined text-lg leading-none">
+      {{ typeIcon }}
+    </span>
+  </span>
+
+  <!-- Label do botão - esconde durante loading -->
+  <span
+    *ngIf="label && !(loading && lastClick === id)"
+    class="button-text font-montserrat font-semibold"
+    [ngClass]="{ underline: typeButton === 'full' && color === 'secondary' }"
+  >
+    {{ label }}
+  </span>
+
+  <!-- Loading spinner - centralizado quando ativo -->
+  <i
+    *ngIf="loading && lastClick === id"
+    class="pi pi-spinner pi-spin flex items-center justify-center w-full h-full"
+  ></i>
+</button>

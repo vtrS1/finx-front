@@ -1,0 +1,65 @@
+<div
+  class="bg-white shadow-md py-3 px-4 md:px-8 flex flex-col md:flex-row justify-between items-center font-semibold"
+>
+  <img class="" />
+
+  <div class="flex items-center mt-2 md:mt-0 space-x-2 md:space-x-4">
+    <span
+      (click)="openWhatsApp()"
+      style="cursor: pointer"
+      class="text-[14px] font-montserrat font-bold text-primary-600 ml-1 underline"
+    >
+      Falar com suporte
+    </span>
+
+    <!-- Dropdown do usuário -->
+    <div class="relative">
+      <button
+        (click)="toggleDropdown()"
+        class="flex items-center space-x-2 text-gray-700 hover:text-gray-900 focus:outline-none"
+      >
+        <img
+          src="assets/user-avatar.png"
+          alt="Avatar"
+          class="w-8 h-8 rounded-full"
+          onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNEMUQ1REIiLz4KPHBhdGggZD0iTTE2IDhDMTQuNjkzOSA4IDEzLjY2NjcgOS4wMjcyIDEzLjY2NjcgMTAuMzMzM0MxMy42NjY3IDExLjYzOTQgMTQuNjkzOSAxMi42NjY3IDE2IDEyLjY2NjdDMTcuMzA2MSAxMi42NjY3IDE4LjMzMzMgMTEuNjM5NCAxOC4zMzMzIDEwLjMzMzNDMTguMzMzMyA5LjAyNzIgMTcuMzA2MSA4IDE2IDhaTTEwLjY2NjcgMjJWMjBDMTAuNjY2NyAxNy44IDEyLjQ2NjcgMTYgMTQuNjY2NyAxNkgxNy4zMzMzQzE5LjUzMzMgMTYgMjEuMzMzMyAxNy44IDIxLjMzMzMgMjBWMjJIMTAuNjY2N1oiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo='"
+        />
+        <span class="text-[14px] font-montserrat">{{ userName }}</span>
+        <i
+          class="pi pi-chevron-down text-xs transition-transform"
+          [class.rotate-180]="isDropdownOpen"
+        ></i>
+      </button>
+
+      <!-- Menu dropdown -->
+      @if (isDropdownOpen) {
+      <div
+        class="absolute right-0 mt-2 w-[200px] h-[96px] bg-white rounded-md shadow-lg border border-gray-200 z-50"
+      >
+        <div class="py-1">
+          <button
+            (click)="changePassword()"
+            class="w-full text-left px-4 py-2 text-[16px] text-secondary-600 hover:bg-gray-100 font-montserrat"
+          >
+            Alterar senha
+          </button>
+          <hr class="border-gray-200" />
+          <button
+            (click)="goToHome()"
+            class="w-full text-left px-4 py-2 text-[16px] text-red-500 hover:bg-gray-100 font-montserrat"
+          >
+            Sair
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Modal de alterar senha -->
+<app-modal-password
+  [visible]="isPasswordModalVisible"
+  (visibleChange)="onPasswordModalClose()"
+  (passwordCreated)="onPasswordCreated($event)"
+></app-modal-password>

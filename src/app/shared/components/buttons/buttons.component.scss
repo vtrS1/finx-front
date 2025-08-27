@@ -1,0 +1,32 @@
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.material-symbols-outlined {
+  font-size: 20px; /* Ajusta o tamanho do ícone */
+  line-height: 1; /* Garante que o ícone fique alinhado */
+  vertical-align: middle; /* Centraliza melhor */
+}
+
+.my-button {
+  position: relative; /* Importante para conter o spinner absoluto */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Espaço entre texto e spinner (opcional) */
+  padding-right: 28px; /* Reserva espaço para o spinner */
+}
+
+.button-text {
+  /* Garante que o texto não se mova */
+}
+
+.button-icon {
+  position: absolute;
+  right: 10px; /* Distância da borda direita do botão */
+  top: 30%;
+  transform: translateY(-50%); /* Centraliza verticalmente */
+}

@@ -1,0 +1,223 @@
+<app-sidebar>
+  <app-topbar></app-topbar>
+  <form [formGroup]="formGroup">
+    <div class="p-16">
+      <div class="h-[52px]">
+        <button
+          type="button"
+          (click)="goBack()"
+          class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+        >
+          <i class="pi pi-arrow-left text-secondary-500 text-[16px]"></i>
+          <span
+            class="underline font-montserrat font-bold text-secondary-500 text-[17px]"
+            >Voltar</span
+          >
+        </button>
+      </div>
+      <div class="h-[92px]">
+        <div class="h-[44px] flex justify-between">
+          <span class="font-bold text-[24px]">Editar usuário</span>
+          <app-p-buttton
+            [label]="isSaving ? 'Salvando...' : 'Salvar'"
+            icon="pi pi-save"
+            size="medium"
+            styleClass="bg-secondary-600 text-white"
+            [disabled]="isSaving"
+            (click)="saveUser()"
+          ></app-p-buttton>
+        </div>
+      </div>
+
+      <div class="h-[1710px]">
+        <!-- Titulo -->
+        <div class="h-[22px]">
+          <span class="text-[18px] font-montserrat font-bold text-neutral-950"
+            >Configuração de usuário
+          </span>
+        </div>
+
+        <!-- Status  -->
+        <div
+          class="h-[44px] mt-4 flex items-center justify-between border border-neutral-500 trace rounded-[888px]"
+        >
+          <div class="flex items-center ml-4">
+            <img src="assets/info-circle.png" />
+            <span
+              class="text-[14px] font-montserrat font-medium text-neutral-500 ml-[10px]"
+              >Perfil Ativo
+            </span>
+          </div>
+          <div class="flex items-center mr-4">
+            <span
+              class="text-[14px] font-montserrat font-medium text-neutral-950 mr-[10px]"
+              >{{ formGroup.get("status")?.value ? "Ativo" : "Inativo" }}
+            </span>
+            <p-inputSwitch
+              formControlName="status"
+              (onChange)="onChangeStatus()"
+            ></p-inputSwitch>
+          </div>
+        </div>
+
+        <!-- Dados do usuário -->
+        <div class="h-auto mt-8">
+          <div
+            class="h-[36px] font-montserrat font-bold text-[16px] text-neutral-950"
+          >
+            <span>Dados do usuário</span>
+          </div>
+          <div class="h-auto flex flex-col gap-4">
+            <div class="w-[100%]">
+              <app-input-text
+                label="Nome completo"
+                [maxlength]="255"
+                formControlName="name"
+              ></app-input-text>
+            </div>
+            <div class="w-[100%]">
+              <app-input-text
+                label="E-mail"
+                [maxlength]="255"
+                formControlName="email"
+              ></app-input-text>
+            </div>
+          </div>
+        </div>
+
+        <!-- Permissões e associações -->
+        <div
+          class="h-[36px] mt-8 font-montserrat font-bold text-[16px] text-neutral-950"
+        >
+          <span>Permissões e associações</span>
+        </div>
+
+        <!-- Perfil de acesso -->
+        <div class="mt-6">
+          <span class="font-bold font-montserrat">Perfil de acesso</span>
+          <div class="flex items-end gap-4 mt-4">
+            <div class="flex-1">
+              <p-multiSelect
+                [options]="availableProfiles"
+                formControlName="selectedProfiles"
+                optionLabel="name"
+                placeholder="Escolha o nível de acesso* "
+                styleClass="w-full"
+                [style]="{ width: '100%', height: '44px' }"
+                class="custom-multiselect"
+                defaultLabel="Nenhum perfil selecionado"
+                selectedItemsLabel="{0} perfil selecionados"
+                [maxSelectedLabels]="3"
+                [showToggleAll]="true"
+                [filter]="true"
+                filterPlaceholder="Buscar perfis..."
+                [resetFilterOnHide]="true"
+                emptyFilterMessage="Nenhum perfil encontrado"
+              />
+            </div>
+            <div class="flex items-center">
+              <app-p-buttton
+                label="Adicionar"
+                icon="pi pi-plus"
+                size="medium"
+                styleClass="bg-secondary-600 text-white"
+                (click)="addProfiles()"
+              ></app-p-buttton>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de perfis selecionados -->
+        <div class="mt-8 h-auto" *ngIf="addedProfiles.length > 0">
+          <div class="h-[20px]">
+            <span
+              class="font-bold font-montserrat text-[16px] text-neutral-950"
+            >
+              {{
+                "Permissões selecionadas (" +
+                  addedProfiles.length +
+                  "/" +
+                  ProfilesSize +
+                  ")"
+              }}</span
+            >
+          </div>
+          <div class="mt-4">
+            <app-table
+              [data]="selectedProfilesData"
+              [columns]="selectedProfilesColumns"
+              [loading]="false"
+              [showHeader]="false"
+              scrollHeight="300px"
+            ></app-table>
+          </div>
+        </div>
+
+        <!-- Empresas do usuário -->
+        <div class="mt-8">
+          <div class="flex items-end gap-4">
+            <div class="flex-1">
+              <label
+                class="block text-[16px] font-montserrat font-bold text-neutral-950 mb-2"
+              >
+                Empresas do usuário
+              </label>
+              <p-multiSelect
+                [options]="availableCompanies"
+                formControlName="selectedCompanies"
+                optionLabel="commercialName"
+                placeholder="Escolha as empresas vinculadas"
+                styleClass="w-full"
+                [style]="{ width: '100%', height: '44px' }"
+                class="custom-multiselect"
+                defaultLabel="Nenhuma empresa selecionada"
+                emptyMessage="Nenhuma empresa disponível"
+                selectedItemsLabel="{0} empresa selecionadas"
+                [maxSelectedLabels]="3"
+                [showToggleAll]="true"
+                [filter]="true"
+                filterPlaceholder="Buscar empresas..."
+                [resetFilterOnHide]="true"
+              />
+            </div>
+            <div class="flex items-center">
+              <app-p-buttton
+                label="Adicionar"
+                icon="pi pi-plus"
+                size="medium"
+                styleClass="bg-secondary-600 text-white"
+                (click)="addCompanies()"
+              ></app-p-buttton>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de empresas selecionadas -->
+        <div class="mt-8 h-auto mb-8" *ngIf="addedCompanies.length > 0">
+          <div class="h-[20px]">
+            <span
+              class="font-bold font-montserrat text-[16px] text-neutral-950"
+            >
+              {{
+                "Empresas do usuário (" +
+                  addedCompanies.length +
+                  "/" +
+                  CompaniesSize +
+                  ")"
+              }}</span
+            >
+          </div>
+          <div class="mt-4">
+            <app-table
+              [data]="selectedCompaniesData"
+              [columns]="selectedCompaniesColumns"
+              [loading]="false"
+              [showHeader]="false"
+              scrollHeight="300px"
+            ></app-table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</app-sidebar>

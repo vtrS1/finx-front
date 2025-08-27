@@ -1,0 +1,122 @@
+<app-sidebar>
+  <app-topbar></app-topbar>
+
+  <div class="pt-16 px-16 font-montserrat flex flex-col gap-2 h-[100px]">
+    <div class="flex justify-between items-center">
+      <span class="text-[22px] font-bold text-neutral-900"
+        >Gerenciamento de usuários</span
+      >
+      <div *canAccess="'WRITE_USER'">
+        <app-p-buttton
+          label="Adicionar usuário"
+          icon="pi pi-user-plus"
+          size="medium"
+          styleClass="bg-secondary-600 text-white"
+          (click)="handleAddUser($event)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Área de Filtros -->
+  <div class="h-[62px] px-16 mt-8">
+    <form [formGroup]="formGroup">
+      <div class="flex items-end gap-4">
+        <div class="flex-1">
+          <app-input-search
+            placeholder="Buscar por nome, email ou permissões"
+            formControlName="search"
+          ></app-input-search>
+        </div>
+        <div class="">
+          <label
+            class="block text-[12px] font-montserrat font-medium text-neutral-950 mb-2"
+          >
+            Buscar por status
+          </label>
+          <p-dropdown
+            [options]="[{ name: 'Ativo' }, { name: 'Inativo' }]"
+            formControlName="status"
+            showClear="true"
+            optionLabel="name"
+            variant="outlined"
+            placeholder="Selecione um tipo"
+            styleClass="custom-dropdown-border h-[46px] min-w-[240px]"
+          />
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Área da Tabela -->
+  <div class="px-16 pb-8">
+    <!-- Estado Vazio -->
+    <div
+      *ngIf="dados().length === 0"
+      class="h-[404px] flex flex-col items-center justify-center font-montserrat"
+    >
+      <img src="assets/userPhoo.png" />
+      <span class="font-bold text-[18px] pt-8 text-secondary-600"
+        >Você ainda não cadastrou usuários</span
+      >
+      <span class="pt-3 text-neutral-500 text-[12px] text-center font-medium"
+        >Para começar a gerenciar permissões e acessos, adicione o <br />
+        primeiro usuário da sua empresa</span
+      >
+    </div>
+
+    <!-- Tabela com Dados -->
+    <div class="pt-6" *ngIf="dados().length > 0">
+      <app-table
+        [columns]="colunas()"
+        [data]="dados()"
+        (rowClick)="onRowClick($event)"
+        emptyMessage="Nenhum usuário encontrado"
+      ></app-table>
+
+      <!-- Controles de Paginação -->
+      <div class="mt-6 flex justify-between items-center">
+        <!-- Info de Paginação -->
+        <div class="text-sm text-gray-600">
+          <span>
+            Mostrando {{ pagination.page * pagination.size + 1 }} -
+            {{
+              Math.min(
+                (pagination.page + 1) * pagination.size,
+                pagination.total
+              )
+            }}
+            de {{ pagination.total }} usuários
+          </span>
+        </div>
+
+        <!-- Paginator do PrimeNG no lado direito -->
+        <div class="flex justify-end">
+          <p-paginator
+            (onPageChange)="onPaginatorPageChange($event)"
+            [first]="first"
+            [rows]="rows"
+            [totalRecords]="pagination.total"
+            [rowsPerPageOptions]="[10, 25, 50, 100]"
+            styleClass="border-0 bg-transparent"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Adicionar Usuário -->
+  <app-modal-add-users
+    [visible]="showAddUserModal"
+    (visibleChange)="showAddUserModal = $event"
+    (userCreated)="onUserCreated()"
+  />
+
+  <!-- Modal de Alteração de Senha -->
+  <app-modal-password
+    [visible]="showPasswordModal"
+    (visibleChange)="onPasswordModalVisibleChange($event)"
+    (passwordCreated)="onPasswordCreated($event)"
+    [attr.data-debug]="'modal-visible-' + showPasswordModal"
+  />
+</app-sidebar>

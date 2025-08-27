@@ -1,0 +1,85 @@
+<app-sidebar>
+  <form [formGroup]="formGroup">
+    <app-topbar></app-topbar>
+    <app-moda-add-profile></app-moda-add-profile>
+    <div class="pt-16 px-16 font-montserrat flex flex-col gap-2 h-[100px]">
+      <div class="flex justify-between items-center">
+        <div>
+          <span class="text-[22px] font-bold text-neutral-900"
+            >Perfis de Acesso</span
+          >
+          <br />
+          <span class="font-medium text-neutral-500"
+            >Crie perfis para seus usuários com conjuntos de regras que melhor
+            se apliquem para uso do sistema</span
+          >
+        </div>
+        <div *canAccess="'WRITE_PROFILE'">
+          <app-p-buttton
+            label="Criar novo perfil"
+            icon="pi pi-plus"
+            size="medium"
+            styleClass="bg-secondary-600 text-white"
+            [loading]="isSaving"
+            (click)="onSave()"
+          />
+        </div>
+      </div>
+      <div class="h-[62px] flex items-end gap-4 mt-8">
+        <div class="flex-1">
+          <app-input-search formControlName="search"></app-input-search>
+        </div>
+        <div class="">
+          <label
+            class="block text-[12px] font-montserrat font-medium text-neutral-950 mb-2"
+          >
+            Buscar por status
+          </label>
+          <p-dropdown
+            [options]="[{ name: 'Ativo' }, { name: 'Inativo' }]"
+            formControlName="status"
+            showClear="true"
+            optionLabel="name"
+            variant="outlined"
+            placeholder="Selecione um tipo"
+            styleClass="custom-dropdown-border h-[46px] min-w-[240px]"
+          />
+        </div>
+      </div>
+
+      <div
+        *ngIf="profiles.length === 0"
+        class="pt-8 h-[404px] flex flex-col items-center justify-center font-montserrat"
+      >
+        <img src="assets/accessprofile.png" />
+        <span class="font-bold text-[16px] pt-8 text-secondary-600"
+          >Nenhum perfil de usuário criado</span
+        >
+        <span class="pt-3 text-neutral-500 text-[12px] text-center font-medium"
+          >Parece que você ainda não tem perfis aqui... ?<br />
+          Que tal começar agora? Clique no botão acima para adicionar!</span
+        >
+        <div class="pt-8" *canAccess="'WRITE_PROFILE'">
+          <app-p-buttton
+            label="Novo perfil"
+            icon="pi pi-plus"
+            size="large"
+            variant="raised"
+            styleClass="bg-secondary-600 text-white"
+            [loading]="isSaving"
+            (click)="onSave()"
+          />
+        </div>
+      </div>
+
+      <div *ngIf="profiles.length > 0" class="pt-4 pb-8">
+        <app-table
+          *ngIf="profiles.length > 0"
+          [data]="dados()"
+          [columns]="colunas()"
+          (rowClick)="onRowClick($event)"
+        ></app-table>
+      </div>
+    </div>
+  </form>
+</app-sidebar>

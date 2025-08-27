@@ -1,0 +1,12 @@
+include:
+  - project: 'precojusto/infra/gitlab-templates'
+    file: 'golden_pipeline_v1.yml'
+    inputs:
+      namespace: empresarial-service-platform
+      project-name: empresarial-backoffice
+      branch-main: main
+      deployment-file-line-number: 26
+      configmap-file-line-number: 8
+      build-pnpm: true
+      build-pnpm-command: build_kubernetes
+      version: v2

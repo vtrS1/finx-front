@@ -1,0 +1,25 @@
+/* Quando o checkbox for selecionado */
+input[type="checkbox"]:checked + span {
+  background-color: #1e40af; /* Cor do fundo ao marcar */
+  border-color: #1e40af; /* Borda também será azul */
+}
+
+/* Estilo para a barra de rolagem personalizada */
+::-webkit-scrollbar {
+  width: 4px; /* Largura da barra de rolagem */
+  height: 252px; /* Altura da barra de rolagem */
+
+  padding-left: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  width: 12px;
+  height: 57px;
+  padding-left: 4px;
+  border-radius: 100px;
+  background-color: #e5e7eb;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent; /* Transparente no fundo da barra */
+}
